@@ -1,0 +1,20 @@
+server:
+  port: 8089
+spring:
+  application:
+    name: live-service-settle
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:3306/live_settle?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDR:localhost:8848}
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+logging:
+  level:
+    com.live.settle: DEBUG

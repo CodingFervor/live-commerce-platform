@@ -1,0 +1,20 @@
+server:
+  port: 8088
+spring:
+  application:
+    name: live-service-msg
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDR:localhost:8848}
+rocketmq:
+  name-server: ${ROCKETMQ_NAMESRV:localhost:9876}
+  producer:
+    group: msg-producer
+logging:
+  level:
+    com.live.msg: DEBUG

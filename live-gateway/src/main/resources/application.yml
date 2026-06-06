@@ -1,0 +1,77 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: live-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDR:localhost:8848}
+    gateway:
+      routes:
+        - id: user-service
+          uri: lb://live-service-user
+          predicates:
+            - Path=/api/v1/user/**
+          filters:
+            - StripPrefix=0
+
+        - id: live-service
+          uri: lb://live-service-live
+          predicates:
+            - Path=/api/v1/live/**
+          filters:
+            - StripPrefix=0
+
+        - id: product-service
+          uri: lb://live-service-product
+          predicates:
+            - Path=/api/v1/product/**
+          filters:
+            - StripPrefix=0
+
+        - id: order-service
+          uri: lb://live-service-order
+          predicates:
+            - Path=/api/v1/orders/**
+          filters:
+            - StripPrefix=0
+
+        - id: pay-service
+          uri: lb://live-service-pay
+          predicates:
+            - Path=/api/v1/pay/**
+          filters:
+            - StripPrefix=0
+
+        - id: mktg-service
+          uri: lb://live-service-mktg
+          predicates:
+            - Path=/api/v1/mktg/**
+          filters:
+            - StripPrefix=0
+
+        - id: fulfill-service
+          uri: lb://live-service-fulfill
+          predicates:
+            - Path=/api/v1/fulfill/**
+          filters:
+            - StripPrefix=0
+
+        - id: data-service
+          uri: lb://live-service-data
+          predicates:
+            - Path=/api/v1/data/**
+          filters:
+            - StripPrefix=0
+
+live:
+  jwt:
+    secret: LiveCommercePlatformSecretKey2026ForJwtTokenSigning
+    access-token-expire: 7200000
+    refresh-token-expire: 604800000
+
+logging:
+  level:
+    com.live.gateway: DEBUG
